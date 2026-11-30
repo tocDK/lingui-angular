@@ -12,6 +12,7 @@ const STATUS_LABELS: Record<string, string> & { other: string } = {
   standalone: true,
   imports: [TSelectPipe],
   changeDetection: ChangeDetectionStrategy.Eager,
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <p style="font-size:.875rem;color:#666">
       Note: rule values (<code>'Online'</code>, <code>'Idle'</code>, <code>'Offline'</code>) are

@@ -54,6 +54,7 @@ interface TocItem {
     MarkdownRendererComponent,
     PageContentsComponent,
   ],
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <header class="page-header">
       <span class="pill" [attr.data-pill]="content().pill">{{ content().pill }}</span>
@@ -134,6 +135,7 @@ interface TocItem {
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     `
       :host {
         display: block;

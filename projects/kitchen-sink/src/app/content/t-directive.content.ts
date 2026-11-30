@@ -24,6 +24,7 @@ the source string. Source hashing matches what \`lingui compile
       {
         id: 'signal-input-reactivity',
         title: 'Signal-input reactivity via effect()',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 The directive subscribes to the locale signal inside an \`effect()\` set
 up in \`ngOnInit\`:
@@ -46,6 +47,7 @@ re-evaluate.
       {
         id: 'when-to-use-vs-pipe',
         title: 'When to use the directive vs the pipe',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 | Form         | Re-renders on locale change when… |
 |--------------|------------------------------------|

@@ -29,6 +29,7 @@ function readInitialMode(isBrowser: boolean): ThemeMode {
   standalone: true,
   imports: [MatButtonModule, MatIconModule],
   changeDetection: ChangeDetectionStrategy.Eager,
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <button
       mat-icon-button

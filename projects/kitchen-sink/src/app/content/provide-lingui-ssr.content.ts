@@ -8,6 +8,7 @@ export const SSR_CONTENT: PageContent = {
       {
         id: 'setup',
         title: 'Setup',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 \`provideLingui(config)\` returns \`EnvironmentProviders\` that wire the
 \`LINGUI_CONFIG\` injection token and \`LinguiService\` into the
@@ -37,6 +38,7 @@ matching the shape \`lingui compile --typescript\` produces.
       {
         id: 'transfer-state',
         title: 'TransferState handoff',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 On the server, after activating the locale, call \`serializeCatalog\` to
 write the active catalog into Angular's \`TransferState\`:

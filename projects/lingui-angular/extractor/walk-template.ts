@@ -411,6 +411,7 @@ function parseOptionsArg(arg: unknown): {
 }
 
 function renderShim(calls: ExtractedCall[], filePath: string): string {
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   const lines: string[] = [`import { plural, select, t } from '@lingui/core/macro';`];
   for (const call of calls) {
     lines.push(`// @source: ${filePath}:${call.line}:${call.column}`);

@@ -30,6 +30,7 @@ interface TocItem {
   standalone: true,
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.Eager,
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <aside class="page-contents">
       <header>Page contents</header>

@@ -6,6 +6,7 @@ import { LinguiService } from '@tocdk/lingui-angular';
   standalone: true,
   imports: [],
   changeDetection: ChangeDetectionStrategy.Eager,
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <p>The Danish catalog is only fetched when this route is first visited.</p>
     @if (loaded()) {

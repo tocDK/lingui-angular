@@ -71,6 +71,7 @@ describe('walkTemplate — directive.html', () => {
 
 describe('walkTemplate — edge cases', () => {
   it('warns when tPlural rules arg is not a literal object', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const source = `<p>{{ count | tPlural: someVar }}</p>\n`;
     const result = walkTemplate(source, 'test.html');
     expect(result.calls).toEqual([]);
@@ -78,6 +79,7 @@ describe('walkTemplate — edge cases', () => {
   });
 
   it('warns when tPlural is missing the "other" rule', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const source = `<p>{{ count | tPlural: { one: '# item' } }}</p>\n`;
     const result = walkTemplate(source, 'test.html');
     expect(result.calls).toEqual([]);
@@ -85,6 +87,7 @@ describe('walkTemplate — edge cases', () => {
   });
 
   it('warns when tPlural has non-literal rule values', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const result = walkTemplate(`<p>{{ count | tPlural: { one: computed(), other: '# items' } }}</p>`, 'mixed.html');
     expect(result.calls).toEqual([]);
     expect(result.warnings.length).toBe(1);
@@ -92,6 +95,7 @@ describe('walkTemplate — edge cases', () => {
   });
 
   it('warns when tSelect is missing the "other" branch', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const result = walkTemplate(`<p>{{ status | tSelect: { active: 'On' } }}</p>`, 'sel-missing.html');
     expect(result.calls).toEqual([]);
     expect(result.warnings.length).toBe(1);
@@ -99,6 +103,7 @@ describe('walkTemplate — edge cases', () => {
   });
 
   it('warns when tSelect rules arg is not a literal object', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const source = `<p>{{ status | tSelect: someVar }}</p>\n`;
     const result = walkTemplate(source, 'test.html');
     expect(result.calls).toEqual([]);
@@ -106,6 +111,7 @@ describe('walkTemplate — edge cases', () => {
   });
 
   it('warns when $context is a non-literal expression', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const source = `<p>{{ 'Open' | t: { $context: someVar } }}</p>\n`;
     const result = walkTemplate(source, 'test.html');
     expect(result.calls).toEqual([]);
@@ -117,6 +123,7 @@ describe('walkTemplate — edge cases', () => {
     const result = walkTemplate(source, 'test.html');
     expect(result.calls).toEqual([]);
     expect(result.warnings).toEqual([]);
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     expect(result.emit()).toBe(`import { plural, select, t } from '@lingui/core/macro';\n`);
   });
 
@@ -212,12 +219,14 @@ describe('walkTemplate — bound-attribute pipe form', () => {
 
 describe('walkTemplate — chained pipes', () => {
   it("silently skips {{ 'X' | t | uppercase }} (outermost is not t)", () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const result = walkTemplate(`<p>{{ 'X' | t | uppercase }}</p>`, 'chain1.html');
     expect(result.calls).toEqual([]);
     expect(result.warnings).toEqual([]);
   });
 
   it('warns on {{ x | uppercase | t }} (outermost t with non-literal exp)', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const result = walkTemplate(`<p>{{ x | uppercase | t }}</p>`, 'chain2.html');
     expect(result.calls).toEqual([]);
     expect(result.warnings.length).toBe(1);
@@ -237,6 +246,7 @@ describe('walkTemplate — bound-attribute complex expressions', () => {
     ['prefix-not', `<div [x]="!flag"></div>`],
     ['non-null assert', `<div [x]="val!"></div>`],
     ['literal array', `<div [x]="[a, b]"></div>`],
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     ['literal map', `<div [x]="{ k: v, j: w }"></div>`],
     ['call', `<div [x]="fn(a, b)"></div>`],
     ['property read', `<div [x]="obj.prop.deep"></div>`],
@@ -251,6 +261,7 @@ describe('walkTemplate — bound-attribute complex expressions', () => {
   });
 
   it('ignores a bare interpolation expression that is not a pipe', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const result = walkTemplate(`<p>{{ userName }}</p>`, 'bare.html');
     expect(result.calls).toEqual([]);
     expect(result.warnings).toEqual([]);
@@ -259,6 +270,7 @@ describe('walkTemplate — bound-attribute complex expressions', () => {
 
 describe('walkTemplate — control-flow sub-blocks', () => {
   it('recurses into a @for @empty block', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const source = `@for (i of items; track i) { <p>{{ 'Row' | t }}</p> } @empty { <p>{{ 'None' | t }}</p> }`;
     const { calls, warnings } = walkTemplate(source, 'for-empty.html');
     expect(warnings).toEqual([]);
@@ -267,9 +279,13 @@ describe('walkTemplate — control-flow sub-blocks', () => {
 
   it('recurses into @defer / @placeholder / @loading / @error blocks', () => {
     const source =
+      // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
       `@defer { <p>{{ 'Main' | t }}</p> } ` +
+      // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
       `@placeholder { <p>{{ 'Placeholder' | t }}</p> } ` +
+      // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
       `@loading { <p>{{ 'Loading' | t }}</p> } ` +
+      // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
       `@error { <p>{{ 'Error' | t }}</p> }`;
     const { calls, warnings } = walkTemplate(source, 'defer.html');
     expect(warnings).toEqual([]);
@@ -279,6 +295,7 @@ describe('walkTemplate — control-flow sub-blocks', () => {
 
 describe('walkTemplate — object-spread keys (Angular 21+ literal-map AST)', () => {
   it('warns when a tPlural rules map contains a spread key', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const source = `<p>{{ count | tPlural: { ...base, other: '# items' } }}</p>`;
     const { calls, warnings } = walkTemplate(source, 'plural-spread.html');
     expect(calls).toEqual([]);
@@ -287,6 +304,7 @@ describe('walkTemplate — object-spread keys (Angular 21+ literal-map AST)', ()
   });
 
   it('skips a spread key in a t options map but still extracts $context / $id', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const source = `<p>{{ 'Hi' | t: { ...opts, $context: 'greeting', $id: 'greet.id' } }}</p>`;
     const { calls, warnings } = walkTemplate(source, 'opt-spread.html');
     expect(warnings).toEqual([]);
@@ -297,8 +315,10 @@ describe('walkTemplate — object-spread keys (Angular 21+ literal-map AST)', ()
 
 describe('walkTemplate — tSelect shim emit', () => {
   it('emits a select() shim call for a valid | tSelect', () => {
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     const source = `<p>{{ status | tSelect: { active: 'On', other: 'Off' } }}</p>`;
     const out = walkTemplate(source, 'select-emit.html').emit();
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     expect(out).toContain(`void select('', { active: "On", other: "Off" });`);
   });
 });

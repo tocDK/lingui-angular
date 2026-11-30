@@ -10,6 +10,7 @@ import { TPipe } from './t.pipe';
 @Component({
   standalone: true,
   imports: [TPipe],
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `<span data-test>{{ 'hello' | t }}</span>`,
 })
 class HostComponent {}
@@ -17,6 +18,7 @@ class HostComponent {}
 @Cmp({
   standalone: true,
   imports: [TPipe],
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `<span data-test>{{ 'Hello, {name}' | t: { name: 'Alice' } }}</span>`,
 })
 class HostWithValues {}
@@ -24,6 +26,7 @@ class HostWithValues {}
 @Cmp({
   standalone: true,
   imports: [TPipe],
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `<span data-test>{{ 'Open' | t: { $context: 'verb' } }}</span>`,
 })
 class HostWithContext {}
@@ -31,6 +34,7 @@ class HostWithContext {}
 @Cmp({
   standalone: true,
   imports: [TPipe],
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `<span data-test>{{ 'Log in to your account' | t }}</span>`,
 })
 class HostHashedCatalog {}
@@ -38,6 +42,7 @@ class HostHashedCatalog {}
 @Cmp({
   standalone: true,
   imports: [TPipe],
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `<span data-test>{{ 'Support session — acting as {tier} on {account}' | t: { tier: 'admin', account: 'Acme Corp' } }}</span>`,
 })
 class HostFallbackWithValues {}

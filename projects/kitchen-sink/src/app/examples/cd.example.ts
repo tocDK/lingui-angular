@@ -13,6 +13,7 @@ import { LinguiService } from '@tocdk/lingui-angular';
   standalone: true,
   imports: [],
   changeDetection: ChangeDetectionStrategy.Eager,
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <p>Signal-driven change detection — updates every second without zone.js:</p>
     <p>{{ message() }}</p>

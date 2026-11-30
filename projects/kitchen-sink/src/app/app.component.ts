@@ -25,6 +25,7 @@ import { NAV_SECTIONS } from './shared/app-nav';
     MatButtonModule,
     ThemeToggleComponent,
   ],
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <mat-sidenav-container class="app-container">
       <mat-sidenav
@@ -70,6 +71,7 @@ import { NAV_SECTIONS } from './shared/app-nav';
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     `
       .app-container {
         height: 100vh;

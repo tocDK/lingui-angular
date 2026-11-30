@@ -12,6 +12,7 @@ describe('extractTemplates', () => {
     mkdirSync(join(root, 'src/app'), { recursive: true });
     writeFileSync(
       join(root, 'src/app/foo.component.html'),
+      // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
       `<h1>{{ 'Welcome' | t }}</h1>\n`,
     );
   });
@@ -28,6 +29,7 @@ describe('extractTemplates', () => {
     expect(result.warnings).toEqual([]);
     const shimPath = join(root, '.lingui-extracted/src/app/foo.component.html.ts');
     const shim = readFileSync(shimPath, 'utf8');
+    // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
     expect(shim).toContain(`void t({ message: "Welcome" });`);
   });
 });
@@ -40,6 +42,7 @@ describe('cleanExtracted', () => {
     mkdirSync(join(root, 'src/app'), { recursive: true });
     writeFileSync(
       join(root, 'src/app/foo.component.html'),
+      // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
       `<h1>{{ 'Welcome' | t }}</h1>\n`,
     );
   });

@@ -8,6 +8,7 @@ export const T_SELECT_PIPE_CONTENT: PageContent = {
       {
         id: 'overview',
         title: 'Discrete-value selection',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 \`TSelectPipe\` picks the rule whose key equals the input value, or falls
 back to \`other\`. Use it for enum-like discriminators where CLDR plural
@@ -26,6 +27,7 @@ Only own properties are matched (via \`hasOwnProperty\`), so a key like
       {
         id: 'other-required',
         title: '`other` is mandatory',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 \`SelectRules\` requires \`other\`. \`TSelectPipe\` throws \`TypeError\` if
 it's missing — the contract is "match by key, or fall back to other",

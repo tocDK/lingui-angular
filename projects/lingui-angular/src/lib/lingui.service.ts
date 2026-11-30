@@ -44,7 +44,9 @@ export class LinguiService {
     }
     if (detected && detected !== this.sourceLocale) {
       void this.activate(detected).catch((err) => {
-        console.warn(`[LinguiService] Auto-detect locale "${detected}" failed:`, err);
+        // Constant format string; the detected value goes in as an argument
+        // so a value like '%o' can't act as a console format specifier.
+        console.warn('[LinguiService] Auto-detect locale failed:', detected, err);
       });
     } else {
       this.i18n.activate(this.sourceLocale);

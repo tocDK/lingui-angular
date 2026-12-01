@@ -8,6 +8,7 @@ export const T_PLURAL_PIPE_CONTENT: PageContent = {
       {
         id: 'overview',
         title: 'CLDR plural-form selection',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 \`TPluralPipe\` picks one of CLDR's plural categories — \`zero\`, \`one\`,
 \`two\`, \`few\`, \`many\`, \`other\` — based on \`count\` and the **active
@@ -27,6 +28,7 @@ locale change.
       {
         id: 'rule-values-not-translated',
         title: 'Rule values are not auto-translated',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 The strings inside \`PluralRules\` are passed through verbatim. They are
 **not** looked up in the catalog. If you need them translated, build the
@@ -68,6 +70,7 @@ selection, not a second translation layer.
         items: [
           {
             id: 'shape',
+            // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
             signature: `type PluralRules = Partial<Record<'zero' | 'one' | 'two' | 'few' | 'many', string>> & { other: string }`,
             description: 'A map from CLDR plural category to the string to render. `other` is required; the rest are optional. The `#` token is substituted with the numeric count.',
           },

@@ -6,6 +6,7 @@ import { LinguiService, TPipe, TDirective } from '@tocdk/lingui-angular';
   standalone: true,
   imports: [TPipe, TDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <p>
       LinguiService.t(): <strong>{{ greeting() }}</strong>

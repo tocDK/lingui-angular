@@ -45,19 +45,21 @@ export class MarkdownRendererComponent {
 function applyPrismToHtml(html: string): string {
   return html.replace(
     /<code class="language-([a-z0-9-]+)">([\s\S]*?)<\/code>/g,
-    (_match, lang: string, code: string) => {
+    (match: string, lang: string, code: string) => {
+      const grammar = Prism.languages[lang];
+      if (!grammar) {
+        return match;
+      }
       const decoded = code
         .replace(/&amp;/g, '&')
         .replace(/&lt;/g, '<')
         .replace(/&gt;/g, '>')
         .replace(/&quot;/g, '"')
         .replace(/&#39;/g, "'");
-      const grammar = Prism.languages[lang];
-      if (!grammar) {
-        return `<code class="language-${lang}">${code}</code>`;
-      }
-      const highlighted = Prism.highlight(decoded, grammar, lang);
-      return `<code class="language-${lang}">${highlighted}</code>`;
+      // Reuse marked's own opening tag and swap only the body, rather than
+      // re-assembling HTML from interpolated values.
+      const openTag = match.slice(0, match.indexOf('>') + 1);
+      return openTag + Prism.highlight(decoded, grammar, lang) + '</code>';
     },
   );
 }

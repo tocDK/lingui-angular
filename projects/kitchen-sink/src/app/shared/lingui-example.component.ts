@@ -47,6 +47,7 @@ import { LocaleSwitcherComponent } from './locale-switcher.component';
   ],
   providers: [...provideExampleLingui()],
   changeDetection: ChangeDetectionStrategy.Eager,
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <mat-card appearance="outlined" class="example-card" [id]="sourceKey()">
       <div class="example-header">

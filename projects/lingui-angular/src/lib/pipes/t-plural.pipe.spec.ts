@@ -9,6 +9,7 @@ import { TPluralPipe } from './t-plural.pipe';
 @Component({
   standalone: true,
   imports: [TPluralPipe],
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `<span data-test>{{ count | tPlural: { one: '# item', other: '# items' } }}</span>`,
 })
 class HostComponent {

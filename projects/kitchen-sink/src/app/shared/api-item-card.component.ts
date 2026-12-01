@@ -16,6 +16,7 @@ import { MarkdownRendererComponent } from './markdown-renderer.component';
   standalone: true,
   imports: [MarkdownRendererComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <article class="api-item" [id]="item().id">
       <code class="signature">{{ item().signature }}</code>

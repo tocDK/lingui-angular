@@ -14,6 +14,7 @@ import { DEFAULT_SSR_TRANSFER_KEY, LinguiService, TPipe } from '@tocdk/lingui-an
   standalone: true,
   imports: [TPipe],
   changeDetection: ChangeDetectionStrategy.Eager,
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `
     <p>
       Rendered on: <strong>{{ where }}</strong>

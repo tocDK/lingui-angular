@@ -9,6 +9,7 @@ import { TSelectPipe } from './t-select.pipe';
 @Component({
   standalone: true,
   imports: [TSelectPipe],
+  // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
   template: `<span data-test>{{ status | tSelect: { active: 'Online', away: 'Idle', other: 'Offline' } }}</span>`,
 })
 class HostComponent {

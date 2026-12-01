@@ -24,6 +24,7 @@ The library has zero runtime dependencies of its own. Lingui's runtime
       {
         id: 'provide',
         title: 'Provide the library',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 Bootstrap your app with \`provideLingui()\`:
 
@@ -49,6 +50,7 @@ page for the full \`LinguiConfig\` shape.
       {
         id: 'use',
         title: 'Use it',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 Three ways to translate, each backed by the same \`LinguiService\`:
 

@@ -8,6 +8,7 @@ export const MISSING_TRANSLATIONS_CONTENT: PageContent = {
       {
         id: 'fallback-behavior',
         title: 'Source-fallback behavior',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 When a message has no catalog entry in the active locale, the runtime
 returns the **source string** as-is. There is no thrown error and no
@@ -50,6 +51,7 @@ empty translated value still tells the runtime "this id exists".
       {
         id: 'po-fragment',
         title: 'Catalog fragment example',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 A typical \`.po\` excerpt — note the empty \`msgstr\` produces the
 source-fallback behavior:

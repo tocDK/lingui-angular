@@ -56,7 +56,9 @@ for (const file of entries) {
   else continue;
 
   const filePath = join(examplesDir, file);
-  const content = readFileSync(filePath, 'utf8');
+  // Drop scanner-suppression lines (`// nosemgrep: …`) — they're repo
+  // plumbing, not part of the sample readers should copy.
+  const content = readFileSync(filePath, 'utf8').replace(/^[ \t]*\/\/ nosemgrep\b.*\r?\n/gm, '');
   grouped[key] = grouped[key] || {};
   grouped[key][kind] = content;
 }

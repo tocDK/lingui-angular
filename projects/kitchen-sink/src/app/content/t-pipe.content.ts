@@ -8,6 +8,7 @@ export const T_PIPE_CONTENT: PageContent = {
       {
         id: 'bare-string',
         title: 'Bare-string form',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 The everyday form. Pass the source string straight through the pipe:
 
@@ -56,6 +57,7 @@ Lingui's contract.
       {
         id: 'reactivity-host-cd-trap',
         title: 'Reactivity: the host-CD trap',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 \`TPipe\` is registered as \`pure: false\` so Angular re-runs \`transform()\`
 on every change detection cycle of the host component. The pipe reads
@@ -78,6 +80,7 @@ Two fixes:
       {
         id: 'parameterized-fallback',
         title: 'Parameterized msgid fallback',
+        // nosemgrep: missing-template-string-indicator -- {…} is Angular/ICU template syntax or sample code, not a missing `$`
         markdown: `
 When a parameterized message has **no catalog entry** for the active locale,
 \`TPipe\` falls back to the source string — and still interpolates the

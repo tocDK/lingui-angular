@@ -189,6 +189,31 @@ describe('LinguiService detectLocale() error handling', () => {
     expect(warnSpy).toHaveBeenCalledWith(expect.stringMatching(/detectLocale/), expect.any(Error));
     warnSpy.mockRestore();
   });
+
+  it('never interpolates the detected locale into the console format string', async () => {
+    // A detected value like '%o' must not become a console format specifier
+    // (semgrep unsafe-formatstring): it is passed as a separate argument.
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        provideLingui({
+          sourceLocale: 'en',
+          locales: ['en'],
+          loader: vi.fn(),
+          detectLocale: () => '%o',
+        }),
+      ],
+    });
+    TestBed.inject(LinguiService);
+    await vi.waitFor(() => expect(warnSpy).toHaveBeenCalled());
+    expect(warnSpy).toHaveBeenCalledWith(
+      '[LinguiService] Auto-detect locale failed:',
+      '%o',
+      expect.any(LinguiUnknownLocaleError),
+    );
+    warnSpy.mockRestore();
+  });
 });
 
 describe('LinguiService config validation', () => {

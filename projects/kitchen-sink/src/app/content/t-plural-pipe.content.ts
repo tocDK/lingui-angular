@@ -15,7 +15,7 @@ export const T_PLURAL_PIPE_CONTENT: PageContent = {
 locale**. The selected string is returned with every \`#\` replaced by
 \`String(count)\`.
 
-\`\`\`html
+\`\`\`html${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 <p>{{ count | tPlural: { one: '# item', other: '# items' } }}</p>
 \`\`\`
 
@@ -34,7 +34,7 @@ The strings inside \`PluralRules\` are passed through verbatim. They are
 **not** looked up in the catalog. If you need them translated, build the
 rules from \`lingui.t\` calls yourself:
 
-\`\`\`ts
+\`\`\`ts${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 readonly rules = computed<PluralRules>(() => {
   this.lingui.locale();
   return {

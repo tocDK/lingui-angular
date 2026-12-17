@@ -12,7 +12,7 @@ export const T_PIPE_CONTENT: PageContent = {
         markdown: `
 The everyday form. Pass the source string straight through the pipe:
 
-\`\`\`html
+\`\`\`html${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 <h1>{{ 'Welcome' | t }}</h1>
 \`\`\`
 
@@ -41,7 +41,7 @@ The pipe takes an options object as its second argument:
 
 The \`TPipeOptions\` shape:
 
-\`\`\`ts
+\`\`\`ts${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 export interface TPipeOptions {
   $context?: string;
   $id?: string;
@@ -70,7 +70,7 @@ own signal-driven reason to re-render, the pipe output can go stale.
 
 Two fixes:
 
-1. Use \`{{ greeting() }}\` against a stored \`t$()\` signal in the class
+1. Use \`{{ greeting() }}\` against a stored \`t$()\` signal in the class${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
    — the signal read schedules CD for you.
 2. Use \`[t]\` directive form instead — see [TDirective](/directives/t-directive),
    which subscribes via \`effect()\` and re-renders without depending on
@@ -86,7 +86,7 @@ When a parameterized message has **no catalog entry** for the active locale,
 \`TPipe\` falls back to the source string — and still interpolates the
 placeholders:
 
-\`\`\`html
+\`\`\`html${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 <!-- 'Support session — acting as {tier} on {account}' is never extracted,
      so it always falls back to source, in every locale. -->
 <p>{{ 'Support session — acting as {tier} on {account}'

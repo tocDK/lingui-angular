@@ -35,7 +35,7 @@ when the user switches language.
 
 \`t$()\` solves this by returning a \`Signal<string>\` that reads the
 locale signal internally. Storing it as a field and reading it in the
-template (\`{{ greeting() }}\`) registers the component as a consumer of
+template (\`{{ greeting() }}\`) registers the component as a consumer of${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 that signal — Angular schedules CD for it on locale change, and the
 binding re-evaluates.
         `,

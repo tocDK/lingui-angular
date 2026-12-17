@@ -28,7 +28,7 @@ The library has zero runtime dependencies of its own. Lingui's runtime
         markdown: `
 Bootstrap your app with \`provideLingui()\`:
 
-\`\`\`ts
+\`\`\`ts${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 import { provideLingui } from '@tocdk/lingui-angular';
 
 bootstrapApplication(AppComponent, {
@@ -54,7 +54,7 @@ page for the full \`LinguiConfig\` shape.
         markdown: `
 Three ways to translate, each backed by the same \`LinguiService\`:
 
-\`\`\`html
+\`\`\`html${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 <!-- pipe form (bare string) -->
 <h1>{{ 'Welcome' | t }}</h1>
 
@@ -65,7 +65,7 @@ Three ways to translate, each backed by the same \`LinguiService\`:
 {{ greeting() }}
 \`\`\`
 
-\`\`\`ts
+\`\`\`ts${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 class WelcomeComponent {
   private readonly lingui = inject(LinguiService);
   protected greeting = this.lingui.t$('Hello');

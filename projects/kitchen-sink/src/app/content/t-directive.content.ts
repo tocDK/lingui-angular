@@ -29,7 +29,7 @@ the source string. Source hashing matches what \`lingui compile
 The directive subscribes to the locale signal inside an \`effect()\` set
 up in \`ngOnInit\`:
 
-\`\`\`ts
+\`\`\`ts${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 effect(() => {
   this.lingui.locale();
   this.host.nativeElement.textContent =
@@ -53,7 +53,7 @@ re-evaluate.
 |--------------|------------------------------------|
 | \`{{ ... \\| t }}\` | the host component runs CD |
 | \`[t]="..."\`     | always — driven by \`effect()\` |
-| \`{{ t$() }}\`    | always — signal read schedules CD |
+| \`{{ t$() }}\`    | always — signal read schedules CD |${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 
 Use \`[t]\` for static label text on simple elements (buttons, headings)
 where you'd otherwise need the host to re-render. Use the pipe when

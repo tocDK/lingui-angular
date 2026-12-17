@@ -17,7 +17,7 @@ matching catalog entry exists for the active locale.
 
 This applies to all three forms:
 
-\`\`\`html
+\`\`\`html${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 <h1>{{ 'Welcome' | t }}</h1>      <!-- 'Welcome' if no entry -->
 <button [t]="'Sign in'"></button> <!-- 'Sign in' if no entry -->
 {{ greeting() }}                  <!-- 'Hello' if no entry -->
@@ -56,7 +56,7 @@ empty translated value still tells the runtime "this id exists".
 A typical \`.po\` excerpt — note the empty \`msgstr\` produces the
 source-fallback behavior:
 
-\`\`\`ini
+\`\`\`ini${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 msgid "Welcome"
 msgstr ""
 

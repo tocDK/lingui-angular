@@ -14,7 +14,7 @@ export const SSR_CONTENT: PageContent = {
 \`LINGUI_CONFIG\` injection token and \`LinguiService\` into the
 application's environment injector:
 
-\`\`\`ts
+\`\`\`ts${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 import { provideLingui } from '@tocdk/lingui-angular';
 
 bootstrapApplication(AppComponent, {
@@ -22,7 +22,7 @@ bootstrapApplication(AppComponent, {
     provideLingui({
       sourceLocale: 'en',
       locales: ['en', 'da'],
-      loader: async (locale) => import(\`./locales/\${locale}\`),
+      loader: async (locale) => import(\`./locales/\${locale}\`),${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
       fallbackLocales: { 'en-GB': 'en', default: 'en' },
     }),
   ],
@@ -43,7 +43,7 @@ matching the shape \`lingui compile --typescript\` produces.
 On the server, after activating the locale, call \`serializeCatalog\` to
 write the active catalog into Angular's \`TransferState\`:
 
-\`\`\`ts
+\`\`\`ts${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 import { serializeCatalog, DEFAULT_SSR_TRANSFER_KEY } from '@tocdk/lingui-angular';
 
 // in your server entry, after lingui.activate(locale) resolves:

@@ -14,7 +14,7 @@ export const T_SELECT_PIPE_CONTENT: PageContent = {
 back to \`other\`. Use it for enum-like discriminators where CLDR plural
 rules don't apply — gender, account status, role:
 
-\`\`\`html
+\`\`\`html${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 <p>
   {{ role | tSelect: { admin: 'Admin', editor: 'Editor', other: 'Member' } }}
 </p>
@@ -33,7 +33,7 @@ Only own properties are matched (via \`hasOwnProperty\`), so a key like
 it's missing — the contract is "match by key, or fall back to other",
 not "match by key or return undefined".
 
-\`\`\`ts
+\`\`\`ts${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- docs sample: literal {…}, not a missing $ */}
 export type SelectRules = Record<string, string> & { other: string };
 \`\`\`
         `,

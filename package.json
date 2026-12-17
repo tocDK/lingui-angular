@@ -3,7 +3,7 @@
   "version": "0.2.1",
   "private": false,
   "license": "MIT",
-  "description": "Angular 20+ bindings for Lingui — write English, extract via AST, ship PO catalogs.",
+  "description": "Angular 22 bindings for Lingui — write English, extract via AST, ship PO catalogs.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tocDK/lingui-angular.git"

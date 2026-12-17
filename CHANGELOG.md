@@ -9,6 +9,9 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- The library's Angular peer range is now `^22.0.0` (was `^20.0.0`), matching the version it is built and tested with since the Angular 22 migration.
+
 [Unreleased]: https://github.com/tocDK/lingui-angular/compare/v0.2.0...HEAD
 
 ## [0.2.0] — 2026-07-20

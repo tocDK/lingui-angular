@@ -3,11 +3,11 @@
 [![CI](https://github.com/tocDK/lingui-angular/actions/workflows/ci.yml/badge.svg)](https://github.com/tocDK/lingui-angular/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/tocDK/lingui-angular?label=release)](https://github.com/tocDK/lingui-angular/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Angular 20+](https://img.shields.io/badge/angular-20%2B-dd0031.svg)](https://angular.dev/)
+[![Angular 22](https://img.shields.io/badge/angular-22-dd0031.svg)](https://angular.dev/)
 
 > 🎮 **Live demo: [tocdk.github.io/lingui-angular](https://tocdk.github.io/lingui-angular/)** — the kitchen-sink running on GitHub Pages. Try the EN/DA locale toggle and the light/dark theme toggle.
 
-Angular 20+ bindings for [Lingui](https://lingui.dev/) — write English in source, extract via AST, ship PO catalogs. Signal-only, zoneless, standalone-first.
+Angular 22 bindings for [Lingui](https://lingui.dev/) — write English in source, extract via AST, ship PO catalogs. Signal-only, zoneless, standalone-first.
 
 ---
 

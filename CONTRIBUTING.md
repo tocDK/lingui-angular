@@ -40,6 +40,18 @@ PRs go against `main`. One concern per commit; use [Conventional Commits](https:
 4. If you added a template-extraction case, run `npm run extract` and commit the updated `.po` files.
 5. Open a PR with a clear description of the problem it solves.
 
+## Semgrep suppressions in the docs content
+
+Many lines in `projects/kitchen-sink/src/app/content/*.content.ts` end with an empty interpolation:
+
+```ts
+${'' /* nosemgrep: rules.javascript.lang.correctness.missing-template-string-indicator -- … */}
+```
+
+This is not dead code, so don't remove it. The docs samples contain literal `{…}` (Angular bindings, ICU placeholders, code), which Semgrep's `missing-template-string-indicator` rule mistakes for a forgotten `$`. Semgrep splits a template literal at each escaped backtick and reports the later fragments on their own lines, where the `// nosemgrep` comment above `markdown:` doesn't apply. A plain comment inside the literal would show up on the docs page, but one inside `${'' /* … */}` renders as nothing.
+
+CI doesn't run Semgrep, so it won't catch a removed suppression. If you add a sample that gets flagged, put the same suffix on the reported line.
+
 ## Versioning
 
 This library follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).

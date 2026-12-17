@@ -52,6 +52,7 @@
     "prebuild:demo": "node scripts/generate-example-sources.mjs",
     "build:demo": "ng build kitchen-sink --configuration=production --base-href \"/lingui-angular/\"",
     "check:docs": "node scripts/check-docs.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
     "build:demo:ssr": "ng build kitchen-sink --configuration=production --ssr",
     "watch:lib": "ng build lingui-angular --watch",
     "test": "vitest run",

@@ -40,6 +40,10 @@ PRs go against `main`. One concern per commit; use [Conventional Commits](https:
 4. If you added a template-extraction case, run `npm run extract` and commit the updated `.po` files.
 5. Open a PR with a clear description of the problem it solves.
 
+## Committed build output
+
+`dist/lingui-angular/` is committed even though `dist/` is gitignored, because installs with `CI` set skip the build. If you change the library, its `package.json` or the Angular version, run `npm run build:lib` and commit the result with `git add -f dist/lingui-angular`. `npm run check:dist`, run right after the build, fails if the committed files differ from it.
+
 ## Semgrep suppressions in the docs content
 
 Many lines in `projects/kitchen-sink/src/app/content/*.content.ts` end with an empty interpolation:

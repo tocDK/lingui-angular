@@ -9,8 +9,16 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+- `npm audit` now reports 0 vulnerabilities (was 3 high: `parse5` via `jsdom@25`, and `probe-image-size` via `less`, an optional peer of `@angular/build`). The lockfile is fully re-resolved and the `browserslist` / `esbuild` overrides are gone.
+- Dependabot config (`.github/dependabot.yml`): weekly, grouped npm and GitHub Actions updates.
+
 ### Changed
+- All dependencies upgraded to their latest releases. Runtime: `chokidar` `^4.0.3` → `^6.0.1` (used only by the `lingui-angular extract --watch` CLI). Dev: Angular 22.3.0 → 22.3.4, `@lingui/*` 6.1 → 6.13, `vitest` 4 → 5, `@analogjs/*` 2 → 3, `eslint` 9 → 10, `jsdom` 25 → 31, `marked` 14 → 18, `zone.js` 0.15 → 0.16, `ng-packagr` 22.1 → 22.3. `typescript` stays on 6.0 (Angular 22 requires `>=6.0 <6.1`) and `@types/node` stays on 22 to match `engines.node`.
 - The library's Angular peer range is now `^22.0.0` (was `^20.0.0`), matching the version it is built and tested with since the Angular 22 migration.
+
+### Fixed
+- `lingui-angular extract --watch` never re-ran extraction: it passed glob patterns to chokidar, which dropped glob support in v4. It now watches the patterns' base directories and filters on `.html`.
 
 [Unreleased]: https://github.com/tocDK/lingui-angular/compare/v0.2.0...HEAD
 

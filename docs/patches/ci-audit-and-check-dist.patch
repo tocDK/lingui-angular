@@ -1,0 +1,45 @@
+CI changes for .github/workflows/ci.yml that the conductor lane could not
+write itself (its permissions deny edits under .github/workflows/).
+
+  - build-lib: run `npm run check:dist` so a stale committed dist/ fails CI
+  - new `audit` job: `npm audit --audit-level=high` on the lockfile
+
+Apply from the repo root, then delete this file in the same commit:
+
+  git apply docs/patches/ci-audit-and-check-dist.patch
+  git rm docs/patches/ci-audit-and-check-dist.patch
+  git add .github/workflows/ci.yml
+  git commit -m "ci: add npm audit job and stale dist/ check"
+
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -68,6 +68,8 @@
+       - run: |
+           test -f dist/lingui-angular/package.json || (echo 'missing dist package.json' && exit 1)
+           test -f dist/lingui-angular/fesm2022/tocdk-lingui-angular.mjs || (echo 'missing fesm bundle' && exit 1)
++      # Committed dist/ is what github-install consumers get; fail if it is stale.
++      - run: npm run check:dist
+ 
+   build-demo:
+     runs-on: ubuntu-latest
+@@ -97,6 +99,20 @@
+       - run: npm ci
+       - run: npm run extract:check
+ 
++  audit:
++    runs-on: ubuntu-latest
++    # Fails on any high or critical advisory in the whole dependency tree
++    # (dev included). npm audit reads package-lock.json, so no npm ci needed.
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
++        with:
++          persist-credentials: false
++      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
++        with:
++          node-version: 22
++          package-manager-cache: false
++      - run: npm audit --audit-level=high
++
+   docs-check:
+     runs-on: ubuntu-latest
+     # Asserts every public-api.ts export is mentioned in at least one

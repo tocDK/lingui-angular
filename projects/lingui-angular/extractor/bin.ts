@@ -33,8 +33,20 @@ async function main(): Promise<void> {
   run();
 
   if (watch) {
-    const watcher = chokidar.watch(cfg.include, { cwd, ignoreInitial: true });
-    watcher.on('all', () => {
+    // chokidar >= 4 has no glob support: watch the static directory prefix of
+    // each include pattern and filter events down to template files.
+    const roots = [
+      ...new Set(cfg.include.map((p) => p.split(/[*?[{]/)[0].replace(/\/$/, '') || '.')),
+    ];
+    const watcher = chokidar.watch(roots, {
+      cwd,
+      ignoreInitial: true,
+      ignored: (path, stats) =>
+        /(^|[\\/])(node_modules|\.git|dist|\.angular)([\\/]|$)/.test(path) ||
+        (!!stats?.isFile() && !path.endsWith('.html')),
+    });
+    watcher.on('all', (_event, path) => {
+      if (!path.endsWith('.html')) return;
       try {
         run();
       } catch (err) {
